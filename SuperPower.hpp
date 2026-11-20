@@ -338,26 +338,29 @@ class SuperPower {
     can_->AddMessage(tx_pack);
   }
 
-  LibXR::CAN* can_;
-  LibXR::MPMCQueue<FeedbackFrame> feedback_queue_{2};
-  LibXR::MPMCQueue<RefereeData> referee_queue_{2};
-  LibXR::Mutex state_mutex_;
+  bool use_capacitor_ = true;
 
-  uint32_t last_feedback_rx_time_ms_ = 0U;
-  uint32_t last_referee_power_limit_rx_time_ms_ = 0U;
-  uint32_t last_referee_energy_buffer_rx_time_ms_ = 0U;
-  uint32_t chassis_power_sequence_ = 0U;
-  float chassis_power_ = 0.0f;
-  uint16_t chassis_power_limit_ = 0U;
-  uint16_t referee_power_limit_ = 0U;
-  uint16_t referee_energy_buffer_ = 0U;
   uint8_t error_code_ = 0U;
   uint8_t cap_energy_ = 0U;
   bool feedback_received_ = false;
+  uint32_t last_feedback_rx_time_ms_ = 0U;
+
+  float chassis_power_ = 0.0f;
+  bool chassis_power_valid_ = false;
+  uint32_t chassis_power_sequence_ = 0U;
+  uint16_t chassis_power_limit_ = 0U;
+
+  uint16_t referee_power_limit_ = 0U;
+  uint16_t referee_energy_buffer_ = 0U;
+  uint32_t last_referee_power_limit_rx_time_ms_ = 0U;
+  uint32_t last_referee_energy_buffer_rx_time_ms_ = 0U;
   bool referee_power_limit_seen_ = false;
   bool referee_energy_buffer_seen_ = false;
   bool referee_power_limit_received_ = false;
   bool referee_energy_buffer_received_ = false;
-  bool chassis_power_valid_ = false;
-  bool use_capacitor_ = true;
+
+  LibXR::CAN* can_;
+  LibXR::MPMCQueue<FeedbackFrame> feedback_queue_{2};
+  LibXR::MPMCQueue<RefereeData> referee_queue_{2};
+  LibXR::Mutex state_mutex_;
 };
