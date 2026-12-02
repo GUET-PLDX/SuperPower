@@ -5,7 +5,7 @@
 module_description: 超级电容电源模块
 depends:
 - id: GUET-PLDX/Referee
-  ref: 48dc2a88b7ae7ce4ce34cc1b8b68fa1f3c3cfa2e
+  ref: 322382ff86aa1f62ced3f6ec84f529f523d2327d
 === END MANIFEST === */
 // clang-format on
 #include <array>
